@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "mc-sync",
+  "version": "${version}",
+  "name": "YC_MCSync",
+  "description": "Minecraft client environment migration mod",
+  "authors": [
+    "YC_MCSync"
+  ],
+  "license": "MIT",
+  "icon": "assets/mc-sync/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "preLaunch": [
+      "com.mcsync.client.PreLaunchHandler"
+    ],
+    "client": [
+      "com.mcsync.client.ClientInitializer"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

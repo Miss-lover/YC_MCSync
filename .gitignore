@@ -1,0 +1,28 @@
+# Gradle
+.gradle/
+build/
+out/
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+
+# Minecraft runtime
+run/
+logs/
+crash-reports/
+YC_MCSync/
+
+# Server runtime data
+mc-sync-data/
+*.log
+
+# Release assets (uploaded via GitHub Releases, not tracked in git)
+release-assets/
+
+# OS
+.DS_Store
+Thumbs.db
