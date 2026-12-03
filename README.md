@@ -1,52 +1,53 @@
 # YC_MCSync
 
-Migrate a Minecraft client environment from one PC to another, in game, with an 8-digit code.
+在游戏中将一台电脑的 Minecraft 客户端环境（包括模组、光影、设置等）快速迁移到另一台电脑。
 
 [![Minecraft](https://img.shields.io/badge/Minecraft-1.21.11-brightgreen)]()
 [![Loader](https://img.shields.io/badge/Loader-Fabric-blue)]()
 [![License](https://img.shields.io/badge/License-MIT-yellow)]()
 
-<!-- TODO: screenshots of the export and import screens -->
+<!-- TODO: 导出 / 导入界面截图，待补充 -->
 
-## Installation
+## 安装
 
-1. Install Minecraft 1.21.11 with Fabric Loader 0.18.1 or newer, Fabric API, Java 21.
-2. Put `yc-mcsync-0.6.2-mc1.21.11.jar` into `mods/`.
-3. Start the game. Click **YC_MCSync** on the main menu.
+1. 装 Minecraft 1.21.11，Fabric Loader 0.18.1 或更高。
+2. 把 `yc-mcsync-0.6.2-mc1.21.11.jar` 放进 `mods/`。
+3. 进游戏，在主页面右上角点击 **YC_MCSync**即可开始使用。
 
-Export: click export, check the list, copy the 8-digit code.
-Import: click import, enter the code, check the differences, confirm, restart the game.
+导出：点击导出，确认即将导出的配置清单，复制【迁移码】
+导入：点击导入，输入【迁移码】，确认即将新增与覆盖的文件，确认导入，重启游戏后生效。
 
-The code is valid for 24 hours and can be used up to 10 times.
+【迁移码】24小时有效，最多可使用 10 次。
 
-## What it moves
+## 传输内容
 
-Moves: `mods/`, `resourcepacks/`, `shaderpacks/`, `config/`, `options.txt`, `servers.dat`, and any extra directories you select on the export screen.
+传：`mods/（模组文件夹）`、`resourcepacks/（资源包文件夹）`、`shaderpacks/（光影包文件夹）`、`config/（大部分模组设置）`、`options.txt（游戏基础设置）`、`servers.dat（服务器列表）`，如果有额外需求需导出，可以对文件夹进行勾选，一并导出。
 
-Does not move: `saves/`, launcher account credentials.
+本模组不传输`saves/`（单人存档）和启动器账号。
 
-A single file over 200 MB cannot be exported. Import checks the Minecraft version and loader first, and removes an old mod with the same Mod ID to avoid a crash. Import backs up the old environment first; the last 5 backups can be restored in game.
+不支持导出超过 200 MB 的单个文件。导入时会核对 Minecraft 版本和加载器，同个 Mod ID 有两个版本会先清理旧版本。导入前模组会备份旧环境，模组仅保留最近5次的备份，如需还原可立即选择备份进行还原。
 
-## How files are transferred
+## 文件传输方式
+服务器内置了作者的服务器进行文件的中转与传输，这需要一定的维护成本，但模组所有功能完全免费，为了防止滥用，作者限制一定量的使用额度（如果是正常使用，这完全足够！）
 
-Mods, resource packs and shaders that are publicly listed are matched by hash on Modrinth. On import they are downloaded directly from Modrinth, with the MCIM mirror tried first in China. These files do not go through the relay and do not use relay quota.
+公开的模组、资源包、光影，导出时不会消耗使用额度，将会按哈希去 Modrinth 进行查询，导入时直接从 Modrinth 拉取，国内先走 MCIM 镜像备选再回官方 CDN。
 
-Only unlisted files and small config files go through the relay. The release jar includes a demo relay run by the author. The home screen shows the 6h and 24h usage. If there is no network, the mod disables itself and says so.
+只有没收录的私有文件和配置文件才走中转服务器，消耗使用额度。
 
-For heavy or long-term use, run your own relay server, see below.
+如果你有自己的服务器，且额度不够用于自己的游戏环境迁移，可参考以下内容。
 
-## Server
+## 服务端
 
-Source is in this repository: `mc-sync-mod/` is the client mod, `mc-sync-server/` is the relay server. Both need Java 21.
+仓库里有两份源码：`mc-sync-mod/` 是客户端模组，`mc-sync-server/` 是中转服务端，都要 Java 21。
 
-Build the server:
+编译服务端：
 
 ```bash
 cd mc-sync-server
 gradle bootJar
 ```
 
-Edit `application.properties`:
+改 `application.properties`：
 
 ```properties
 server.port=8080
@@ -59,25 +60,25 @@ mcsync.quota.upload-24h-mb=300
 mcsync.quota.download-6h-mb=200
 mcsync.quota.download-24h-mb=500
 
-# Must match ModConfig.SIGNING_SECRET in the client
+# 必须和客户端 ModConfig.SIGNING_SECRET 一致
 mcsync.hmac-secret=YOUR_CUSTOM_SECRET_KEY
 ```
 
-Run it:
+启动：
 
 ```bash
 java -Xmx512m -jar mc-sync-server-0.6.0.jar
 ```
 
-To point a client at your own server, edit `SERVER_URL` and `SIGNING_SECRET` in `mc-sync-mod/src/main/java/com/mcsync/config/ModConfig.java`, then:
+要让客户端连自己的服务端，改 `mc-sync-mod/src/main/java/com/mcsync/config/ModConfig.java` 里的 `SERVER_URL` 和 `SIGNING_SECRET`，然后：
 
 ```bash
 cd mc-sync-mod
 gradle build
 ```
 
-The jar is in `mc-sync-mod/build/libs/`.
+产物在 `mc-sync-mod/build/libs/`。
 
-## License
+## 开源协议
 
 [MIT License](LICENSE)
