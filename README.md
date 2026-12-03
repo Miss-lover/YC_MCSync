@@ -6,7 +6,9 @@
 [![Loader](https://img.shields.io/badge/Loader-Fabric-blue)]()
 [![License](https://img.shields.io/badge/License-MIT-yellow)]()
 
-<!-- TODO: 导出 / 导入界面截图，待补充 -->
+![主页面](docs/screenshots/main-screen.jpg)
+
+![导出界面](docs/screenshots/export-screen.jpg)
 
 ## 安装
 
